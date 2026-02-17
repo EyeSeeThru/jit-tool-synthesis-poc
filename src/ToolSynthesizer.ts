@@ -177,6 +177,92 @@ export class ToolSynthesizer {
       };
     }
     
+    // Mortgage calculation
+    if (cap.includes('mortgage')) {
+      const principal = Number(params.principal) || Number(params.amount) || 0;
+      const annualRate = Number(params.rate) || Number(params.annualRate) || 0;
+      const years = Number(params.years) || Number(params.term) || 30;
+      
+      const monthlyRate = annualRate / 100 / 12;
+      const numPayments = years * 12;
+      
+      // M = P × [r(1+r)^n] / [(1+r)^n - 1]
+      const monthlyPayment = principal * 
+        (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
+        (Math.pow(1 + monthlyRate, numPayments) - 1);
+      
+      const totalPayment = monthlyPayment * numPayments;
+      const totalInterest = totalPayment - principal;
+      
+      return {
+        formula: 'M = P × [r(1+r)^n] / [(1+r)^n - 1]',
+        principal,
+        annualRate,
+        termYears: years,
+        monthlyPayment: Math.round(monthlyPayment * 100) / 100,
+        totalPayment: Math.round(totalPayment * 100) / 100,
+        totalInterest: Math.round(totalInterest * 100) / 100,
+        amortization: Array.from({ length: Math.min(years, 5) }, (_, i) => {
+          const year = i + 1;
+          let balance = principal;
+          let yearlyInterest = 0;
+          let yearlyPrincipal = 0;
+          
+          for (let m = 0; m < 12; m++) {
+            const interestPayment = balance * monthlyRate;
+            const principalPayment = monthlyPayment - interestPayment;
+            yearlyInterest += interestPayment;
+            yearlyPrincipal += principalPayment;
+            balance -= principalPayment;
+          }
+          
+          return {
+            year,
+            principalPaid: Math.round(yearlyPrincipal * 100) / 100,
+            interestPaid: Math.round(yearlyInterest * 100) / 100,
+            remainingBalance: Math.round(balance * 100) / 100,
+          };
+        }),
+      };
+    }
+    
+    // Investment growth / future value calculation
+    if (cap.includes('investment growth') || cap.includes('future value') || cap.includes('fv')) {
+      const principal = Number(params.principal) || Number(params.initial) || 0;
+      const annualRate = Number(params.rate) || Number(params.return) || 0;
+      const years = Number(params.years) || Number(params.periods) || 0;
+      const monthlyContribution = Number(params.contribution) || Number(params.monthly) || 0;
+      
+      // Future value of lump sum + future value of monthly contributions
+      // FV = P(1+r)^t + PMT × [(1+r)^t - 1] / r
+      const r = annualRate / 100;
+      const fvLumpSum = principal * Math.pow(1 + r, years);
+      const fvContributions = monthlyContribution * 
+        (Math.pow(1 + r / 12, years * 12) - 1) / (r / 12);
+      const totalValue = fvLumpSum + fvContributions;
+      const totalContributed = principal + (monthlyContribution * years * 12);
+      const totalEarnings = totalValue - totalContributed;
+      
+      return {
+        formula: 'FV = P(1+r)^t + PMT × [(1+r)^t - 1] / r',
+        principal,
+        annualRate,
+        years,
+        monthlyContribution,
+        futureValueLumpSum: Math.round(fvLumpSum * 100) / 100,
+        futureValueContributions: Math.round(fvContributions * 100) / 100,
+        totalValue: Math.round(totalValue * 100) / 100,
+        totalContributed: Math.round(totalContributed * 100) / 100,
+        totalEarnings: Math.round(totalEarnings * 100) / 100,
+        breakdown: Array.from({ length: years }, (_, i) => {
+          const y = i + 1;
+          const val = principal * Math.pow(1 + r, y) + 
+            monthlyContribution * (Math.pow(1 + r / 12, y * 12) - 1) / (r / 12);
+          return { year: y, value: Math.round(val * 100) / 100 };
+        }),
+      };
+    }
+    
     // Default: return params as result
     return { message: 'Generic tool executed', params };
   }

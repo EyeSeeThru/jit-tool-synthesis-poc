@@ -54,6 +54,57 @@ async function main() {
     console.log(`   Result: ${JSON.stringify(result, null, 2)}\n`);
   }
 
+  console.log('--- Additional Tool Examples ---\n');
+
+  // Mortgage calculator
+  console.log('6. Synthesizing mortgage calculator...');
+  const mortgageRequest = {
+    capability: 'Calculate monthly mortgage payment',
+    parameters: {
+      principal: { type: 'number', description: 'Loan amount', required: true },
+      rate: { type: 'number', description: 'Annual interest rate (%)', required: true },
+      years: { type: 'number', description: 'Loan term in years', required: true },
+    },
+    uiSpec: { type: 'form' as const, fields: ['principal', 'rate', 'years'] },
+  };
+  const mortgageTool = await synthesizer.synthesize(mortgageRequest);
+  const mortgageApproval = await approvalQueue.requestApproval(mortgageTool);
+  if (mortgageApproval.status === 'approved') {
+    registry.register(mortgageTool);
+    const mortgageResult = await registry.execute(mortgageTool.name, {
+      principal: 300000,
+      rate: 6.5,
+      years: 30,
+    });
+    console.log('   Mortgage Result:', JSON.stringify(mortgageResult, null, 2), '\n');
+  }
+
+  // Investment growth calculator
+  console.log('7. Synthesizing investment growth calculator...');
+  const investRequest = {
+    capability: 'Calculate investment growth with monthly contributions',
+    parameters: {
+      principal: { type: 'number', description: 'Initial investment', required: true },
+      rate: { type: 'number', description: 'Expected annual return (%)', required: true },
+      years: { type: 'number', description: 'Investment period (years)', required: true },
+      contribution: { type: 'number', description: 'Monthly contribution', required: false },
+    },
+    uiSpec: { type: 'form' as const, fields: ['principal', 'rate', 'years', 'contribution'] },
+  };
+  const investTool = await synthesizer.synthesize(investRequest);
+  const investApproval = await approvalQueue.requestApproval(investTool);
+  if (investApproval.status === 'approved') {
+    registry.register(investTool);
+    const investResult = await registry.execute(investTool.name, {
+      principal: 10000,
+      rate: 7,
+      years: 20,
+      contribution: 500,
+    });
+    console.log('   Investment Growth Result:', JSON.stringify(investResult, null, 2), '\n');
+  }
+
+  console.log(`   Final registry size: ${registry.size()}\n`);
   console.log('=== Demo Complete ===');
 }
 
