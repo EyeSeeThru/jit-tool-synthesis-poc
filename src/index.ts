@@ -8,3 +8,4 @@ export { HumanApprovalQueue, type Approval, type ApprovalStatus } from './HumanA
 export { DynamicRegistry } from './DynamicRegistry';
 export { MCPIntegrationManager, WebMCPAdapter, createMCPSetup, type MCPConnectionConfig, type MCPTool } from './MCPIntegration';
 export { ToolSandbox, validateParams, type SandboxConfig, type ExecutionResult, type ExecutionContext, type ParameterSchema } from './ToolSandbox';
+export { ToolTemplates, type ToolTemplateParams } from './ToolTemplates';
