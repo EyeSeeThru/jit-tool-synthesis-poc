@@ -341,12 +341,122 @@ export class ToolTemplates {
       { name: 'mortgageCalculator', category: 'financial', description: 'Calculate mortgage payments' },
       { name: 'unitConverter', category: 'conversion', description: 'Convert between units' },
       { name: 'dataAnalyzer', category: 'analysis', description: 'Calculate dataset statistics' },
-      { name: 'textProcessor', category: 'utility', description: 'Process and analyze text' }
+      { name: 'textProcessor', category: 'utility', description: 'Process and analyze text' },
+      { name: 'tipCalculator', category: 'financial', description: 'Calculate tips and splits' },
+      { name: 'dateCalculator', category: 'utility', description: 'Date arithmetic and calculations' }
     ];
   }
 
   /**
-   * Create tool from template name
+   * Create a tip calculator tool
+   */
+  static tipCalculator(params: ToolTemplateParams): ToolDefinition {
+    const base = createBaseTool(params);
+    return {
+      ...base,
+      description: params.description || 'Calculate tip and split bills',
+      parameters: {
+        type: 'object',
+        properties: {
+          amount: { type: 'number', description: 'Bill amount' },
+          tipPercent: { type: 'number', description: 'Tip percentage', default: 15 },
+          numPeople: { type: 'number', description: 'Number of people to split', default: 1 }
+        },
+        required: ['amount']
+      },
+      ui: { type: 'form', fields: ['amount', 'tipPercent', 'numPeople'] },
+      handler: async (params: Record<string, unknown>) => {
+        const { amount, tipPercent = 15, numPeople = 1 } = params as any;
+        const tipAmount = amount * (tipPercent / 100);
+        const totalAmount = amount + tipAmount;
+        const perPerson = totalAmount / numPeople;
+        
+        return {
+          success: true,
+          result: {
+            billAmount: amount,
+            tipPercent,
+            tipAmount: Math.round(tipAmount * 100) / 100,
+            totalAmount: Math.round(totalAmount * 100) / 100,
+            numPeople,
+            perPerson: Math.round(perPerson * 100) / 100
+          }
+        };
+      }
+    } as ToolDefinition;
+  }
+
+  /**
+   * Create a date calculator tool
+   */
+  static dateCalculator(params: ToolTemplateParams): ToolDefinition {
+    const base = createBaseTool(params);
+    return {
+      ...base,
+      description: params.description || 'Calculate dates and time differences',
+      parameters: {
+        type: 'object',
+        properties: {
+          operation: {
+            type: 'string',
+            description: 'Operation: addDays, subtractDays, daysBetween, daysUntil',
+            enum: ['addDays', 'subtractDays', 'daysBetween', 'daysUntil']
+          },
+          startDate: { type: 'string', description: 'Start date (YYYY-MM-DD)' },
+          days: { type: 'number', description: 'Number of days (for add/subtract)' },
+          endDate: { type: 'string', description: 'End date (YYYY-MM-DD, for daysBetween)' }
+        },
+        required: ['operation']
+      },
+      ui: { type: 'form', fields: ['operation', 'startDate', 'days', 'endDate'] },
+      handler: async (params: Record<string, unknown>) => {
+        const { operation, startDate, days, endDate } = params as any;
+        let result: any;
+        
+        switch (operation) {
+          case 'addDays': {
+            const date = new Date(startDate);
+            date.setDate(date.getDate() + (days || 0));
+            result = date.toISOString().split('T')[0];
+            break;
+          }
+          case 'subtractDays': {
+            const date = new Date(startDate);
+            date.setDate(date.getDate() - (days || 0));
+            result = date.toISOString().split('T')[0];
+            break;
+          }
+          case 'daysBetween': {
+            const d1 = new Date(startDate);
+            const d2 = new Date(endDate);
+            const diffTime = Math.abs(d2.getTime() - d1.getTime());
+            result = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            break;
+          }
+          case 'daysUntil': {
+            const today = new Date();
+            const target = new Date(startDate);
+            const diffTime = target.getTime() - today.getTime();
+            result = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            break;
+          }
+          default:
+            return { success: false, error: `Unknown operation: ${operation}` };
+        }
+        
+        return {
+          success: true,
+          result: {
+            operation,
+            result
+          }
+        };
+      }
+    } as ToolDefinition;
+  }
+
+  /**
+   * Create tool from template name (includes new templates)
    */
   static createFromTemplate(
     templateName: string, 
@@ -365,6 +475,10 @@ export class ToolTemplates {
         return this.dataAnalyzer(params);
       case 'textProcessor':
         return this.textProcessor(params as any);
+      case 'tipCalculator':
+        return this.tipCalculator(params);
+      case 'dateCalculator':
+        return this.dateCalculator(params);
       default:
         return null;
     }
