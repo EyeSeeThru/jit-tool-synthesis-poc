@@ -21,7 +21,7 @@ async function main() {
       rate: { type: 'number', description: 'Annual interest rate (%)', required: true },
       years: { type: 'number', description: 'Number of years', required: true },
     },
-    uiSpec: { type: 'form', fields: ['principal', 'rate', 'years'] },
+    uiSpec: { type: 'form' as const, fields: ['principal', 'rate', 'years'] },
   };
 
   console.log(`   Request: ${request.capability}\n`);

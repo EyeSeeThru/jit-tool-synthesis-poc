@@ -1,0 +1,15 @@
+{
+  "name": "jit-tool-synthesis",
+  "version": "0.1.0",
+  "description": "Just-in-Time Tool Synthesis POC",
+  "main": "dist/index.js",
+  "scripts": {
+    "demo": "npx ts-node demo.ts",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}
