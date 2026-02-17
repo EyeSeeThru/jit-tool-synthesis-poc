@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "synthesized_calculate_compound_interest_for_my_savings_account",
+      "description": "Calculate compound interest for my savings account",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "handler": "anonymous"
+    },
+    {
+      "name": "synthesized_calculate_monthly_mortgage_payment_for_home_loan",
+      "description": "Calculate monthly mortgage payment for home loan",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "handler": "anonymous"
+    },
+    {
+      "name": "synthesized_convert_currency_from_usd_to_eur",
+      "description": "Convert currency from USD to EUR",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "handler": "anonymous"
+    }
+  ]
+}
