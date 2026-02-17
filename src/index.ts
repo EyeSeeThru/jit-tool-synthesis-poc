@@ -9,3 +9,4 @@ export { DynamicRegistry } from './DynamicRegistry';
 export { MCPIntegrationManager, WebMCPAdapter, createMCPSetup, MCPClient, MCPToolRegistry, MCPMethods, type MCPConnectionConfig, type MCPTool, type JSONRPCRequest, type JSONRPCResponse } from './MCPIntegration';
 export { ToolSandbox, validateParams, type SandboxConfig, type ExecutionResult, type ExecutionContext, type ParameterSchema } from './ToolSandbox';
 export { ToolTemplates, type ToolTemplateParams } from './ToolTemplates';
+export { UIRenderer, createUIRenderer, type UIRenderOptions, type RenderedUI } from './UIRenderer';
