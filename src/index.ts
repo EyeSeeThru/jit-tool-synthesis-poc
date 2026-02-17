@@ -6,3 +6,4 @@
 export { ToolSynthesizer, type ToolDefinition, type SynthesisRequest } from './ToolSynthesizer';
 export { HumanApprovalQueue, type Approval, type ApprovalStatus } from './HumanApprovalQueue';
 export { DynamicRegistry } from './DynamicRegistry';
+export { MCPIntegrationManager, WebMCPAdapter, createMCPSetup, type MCPConnectionConfig, type MCPTool } from './MCPIntegration';

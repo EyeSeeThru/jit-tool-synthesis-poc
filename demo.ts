@@ -3,7 +3,7 @@
  * Run: npx ts-node demo.ts
  */
 
-import { ToolSynthesizer, HumanApprovalQueue, DynamicRegistry } from './src';
+import { ToolSynthesizer, HumanApprovalQueue, DynamicRegistry, MCPIntegrationManager, WebMCPAdapter, createMCPSetup } from './src';
 
 async function main() {
   console.log('=== JIT Tool Synthesis POC ===\n');
@@ -105,7 +105,40 @@ async function main() {
   }
 
   console.log(`   Final registry size: ${registry.size()}\n`);
-  console.log('=== Demo Complete ===');
+
+  // === MCP Integration Demo ===
+  console.log('--- MCP Integration Demo ---\n');
+
+  // Create MCP setup
+  const { mcpManager, webMCPAdapter, manifest } = createMCPSetup(registry);
+
+  console.log('8. Connecting to MCP server (stub)...');
+  await mcpManager.connect({
+    serverUrl: 'https://mcp.example.com',
+    serverName: 'production-mcp',
+  });
+  console.log(`   Connected servers: ${mcpManager.listServers().join(', ')}\n`);
+
+  console.log('9. Exposing synthesized tools via MCP...');
+  const tools = registry.listTools();
+  for (const tool of tools) {
+    await mcpManager.exposeTool(tool.name);
+  }
+  console.log(`   Exposed ${tools.length} tools via MCP\n`);
+
+  console.log('10. Generating WebMCP manifest...');
+  const mcpManifest = manifest();
+  console.log(`    Manifest version: ${mcpManifest.version}`);
+  console.log(`    Tools in manifest: ${mcpManifest.tools.length}`);
+  console.log(`    Tool IDs: ${mcpManifest.tools.map(t => t.id).join(', ')}\n`);
+
+  console.log('11. Generating WebMCP tool forms...');
+  for (const tool of tools) {
+    const form = webMCPAdapter.generateToolForm(tool.name);
+    console.log(`    Generated form for: ${tool.name}`);
+  }
+
+  console.log('\n=== Demo Complete ===');
 }
 
 main().catch(console.error);

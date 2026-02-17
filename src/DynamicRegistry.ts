@@ -54,6 +54,13 @@ export class DynamicRegistry {
   }
 
   /**
+   * Get all registered tools (alias for getAll)
+   */
+  listTools(): ToolDefinition[] {
+    return this.getAll();
+  }
+
+  /**
    * Check if a tool is registered
    */
   has(toolName: string): boolean {
