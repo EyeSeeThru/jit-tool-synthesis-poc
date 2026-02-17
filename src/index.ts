@@ -1,0 +1,8 @@
+/**
+ * JIT Tool Synthesis - Main Entry Point
+ * Proof of Concept demonstrating dynamic tool creation
+ */
+
+export { ToolSynthesizer, type ToolDefinition, type SynthesisRequest } from './ToolSynthesizer';
+export { HumanApprovalQueue, type Approval, type ApprovalStatus } from './HumanApprovalQueue';
+export { DynamicRegistry } from './DynamicRegistry';
