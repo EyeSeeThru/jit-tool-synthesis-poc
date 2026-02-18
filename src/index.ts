@@ -15,3 +15,4 @@ export { MockMCPClient, type MockTool } from './MockMCPClient';
 export { ToolAnalytics, createToolAnalytics, type AnalyticsEvent, type AnalyticsSummary, type ToolMetrics } from './ToolAnalytics';
 export { ToolDiscovery, createToolDiscovery, type DiscoveryResult, type DiscoveryContext, type ToolDescriptor } from './ToolDiscovery';
 export { AnalyticsDashboard, createAnalyticsDashboard, generateDashboardHTML, type DashboardConfig, type DashboardState } from './AnalyticsDashboard';
+export { ToolScheduler, createToolScheduler, type ScheduledTask, type ScheduleConfig, type SchedulerConfig } from './ToolScheduler';
