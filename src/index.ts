@@ -13,3 +13,4 @@ export { UIRenderer, createUIRenderer, type UIRenderOptions, type RenderedUI } f
 export { ToolComposer, InferenceEngine, SmartDefaults, type CompositionResult, type InferenceResult, type InferredParam } from './ToolComposer';
 export { MockMCPClient, type MockTool } from './MockMCPClient';
 export { ToolAnalytics, createToolAnalytics, type AnalyticsEvent, type AnalyticsSummary, type ToolMetrics } from './ToolAnalytics';
+export { AnalyticsDashboard, createAnalyticsDashboard, generateDashboardHTML, type DashboardConfig, type DashboardState } from './AnalyticsDashboard';
