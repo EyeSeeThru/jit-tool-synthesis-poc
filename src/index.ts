@@ -18,4 +18,5 @@ export { AnalyticsDashboard, createAnalyticsDashboard, generateDashboardHTML, ty
 export { ToolScheduler, createToolScheduler, type ScheduledTask, type ScheduleConfig, type SchedulerConfig } from './ToolScheduler';
 export { ToolHooks, createToolHooksWithLogging, createToolHooksWithAnalytics, type HookType, type HookContext, type HookHandler, type HookRegistration, type HookStats, type ToolExecutionResult } from './ToolHooks';
 export { ToolCache, createToolCache, type CacheConfig, type CacheStats, type CacheEntry } from './ToolCache';
-export { ToolValidator, sanitizeParams, createFinancialValidator, type ValidationRule, type ValidationError, type ValidationResult, type SchemaField } from './ToolValidation';
+export { ToolValidator, sanitizeParams, createFinancialValidator, ToolParameterSchema, type ValidationRule, type ValidationError, type ValidationResult, type SchemaField } from './ToolValidation';
+export { ToolAudit, createToolAudit, createComplianceAudit, createDevAudit, type AuditEventType, type AuditEvent, type AuditFilter, type AuditSummary, type AuditConfig } from './ToolAudit';
