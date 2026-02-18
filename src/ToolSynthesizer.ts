@@ -7,6 +7,9 @@ export interface SynthesisRequest {
   capability: string;
   parameters?: Record<string, ParameterSpec>;
   uiSpec?: UISpec;
+  userId?: string;
+  sessionId?: string;
+  approver?: string;
 }
 
 export interface ParameterSpec {

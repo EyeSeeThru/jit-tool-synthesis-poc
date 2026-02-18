@@ -68,7 +68,7 @@ export class ToolDiscovery {
   /**
    * Index a tool for keyword-based discovery
    */
-  private indexTool(definition: ToolDefinition): void {
+  indexTool(definition: ToolDefinition): void {
     const keywords = new Set<string>();
     const text = `${definition.name} ${definition.description} ${Object.entries(definition.parameters).map(([key, val]) => `${key} ${typeof val === 'object' && val !== null ? (val as { description?: string }).description || '' : ''}`).join(' ')}`.toLowerCase();
     
