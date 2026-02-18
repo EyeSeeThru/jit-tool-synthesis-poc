@@ -16,3 +16,4 @@ export { ToolAnalytics, createToolAnalytics, type AnalyticsEvent, type Analytics
 export { ToolDiscovery, createToolDiscovery, type DiscoveryResult, type DiscoveryContext, type ToolDescriptor } from './ToolDiscovery';
 export { AnalyticsDashboard, createAnalyticsDashboard, generateDashboardHTML, type DashboardConfig, type DashboardState } from './AnalyticsDashboard';
 export { ToolScheduler, createToolScheduler, type ScheduledTask, type ScheduleConfig, type SchedulerConfig } from './ToolScheduler';
+export { ToolHooks, createToolHooksWithLogging, createToolHooksWithAnalytics, type HookType, type HookContext, type HookHandler, type HookRegistration, type HookStats } from './ToolHooks';
