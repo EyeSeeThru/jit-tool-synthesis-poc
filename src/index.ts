@@ -10,3 +10,4 @@ export { MCPIntegrationManager, WebMCPAdapter, createMCPSetup, MCPClient, MCPToo
 export { ToolSandbox, validateParams, type SandboxConfig, type ExecutionResult, type ExecutionContext, type ParameterSchema } from './ToolSandbox';
 export { ToolTemplates, type ToolTemplateParams } from './ToolTemplates';
 export { UIRenderer, createUIRenderer, type UIRenderOptions, type RenderedUI } from './UIRenderer';
+export { ToolComposer, InferenceEngine, SmartDefaults, type CompositionResult, type InferenceResult, type InferredParam } from './ToolComposer';
