@@ -11,3 +11,4 @@ export { ToolSandbox, validateParams, type SandboxConfig, type ExecutionResult, 
 export { ToolTemplates, type ToolTemplateParams } from './ToolTemplates';
 export { UIRenderer, createUIRenderer, type UIRenderOptions, type RenderedUI } from './UIRenderer';
 export { ToolComposer, InferenceEngine, SmartDefaults, type CompositionResult, type InferenceResult, type InferredParam } from './ToolComposer';
+export { MockMCPClient, type MockTool } from './MockMCPClient';
