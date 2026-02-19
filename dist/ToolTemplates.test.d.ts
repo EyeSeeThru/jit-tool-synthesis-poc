@@ -1,0 +1,4 @@
+/**
+ * ToolTemplates Unit Tests
+ */
+export {};

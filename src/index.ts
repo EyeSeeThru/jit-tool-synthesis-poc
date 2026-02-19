@@ -20,4 +20,4 @@ export { ToolHooks, createToolHooksWithLogging, createToolHooksWithAnalytics, ty
 export { ToolCache, createToolCache, type CacheConfig, type CacheStats, type CacheEntry } from './ToolCache';
 export { ToolValidator, sanitizeParams, createFinancialValidator, ToolParameterSchema, type ValidationRule, type ValidationError, type ValidationResult, type SchemaField } from './ToolValidation';
 export { ToolAudit, createToolAudit, createComplianceAudit, createDevAudit, type AuditEventType, type AuditEvent, type AuditFilter, type AuditSummary, type AuditConfig } from './ToolAudit';
-export { ToolOrchestrator, createOrchestrator, createFullOrchestrator, createDevOrchestrator, type OrchestratorConfig, type SynthesisResult, type ExecutionResult, type OrchestratorStats } from './ToolOrchestrator';
+export { ToolOrchestrator, createOrchestrator, createFullOrchestrator, createDevOrchestrator, type OrchestratorConfig, type SynthesisResult, type OrchestratorExecutionResult, type OrchestratorStats } from './ToolOrchestrator';

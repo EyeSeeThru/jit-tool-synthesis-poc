@@ -1,0 +1,4 @@
+/**
+ * ToolAnalytics Tests
+ */
+export {};

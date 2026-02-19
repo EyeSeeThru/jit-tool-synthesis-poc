@@ -1,0 +1,4 @@
+/**
+ * UIRenderer.test.ts
+ */
+export {};

@@ -32,7 +32,7 @@ export interface SynthesisResult {
   error?: string;
 }
 
-export interface ExecutionResult {
+export interface OrchestratorExecutionResult {
   success: boolean;
   result?: unknown;
   error?: string;
@@ -166,7 +166,7 @@ export class ToolOrchestrator {
       ipAddress?: string;
       useCache?: boolean;
     } = {}
-  ): Promise<ExecutionResult> {
+  ): Promise<OrchestratorExecutionResult> {
     const startTime = Date.now();
 
     // Get tool from registry
@@ -237,7 +237,7 @@ export class ToolOrchestrator {
     schedule: { intervalMs: number; maxRuns?: number },
     options: {
       userId?: string;
-      onComplete?: (result: ExecutionResult) => void;
+      onComplete?: (result: OrchestratorExecutionResult) => void;
       onError?: (error: string) => void;
     } = {}
   ): string {
