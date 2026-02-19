@@ -1,25 +1,41 @@
 {
   "name": "jit-tool-synthesis",
-  "version": "0.1.0",
-  "description": "Just-in-Time Tool Synthesis POC",
+  "version": "1.0.0",
+  "description": "Just-in-time tool synthesis framework - agents that dynamically generate and expose new tools",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "bin": {
-    "jit-tools": "./cli.ts"
+    "jit-tool": "./dist/cli.js"
   },
   "scripts": {
-    "demo": "npx ts-node demo.ts",
-    "cli": "npx ts-node cli.ts",
     "build": "tsc",
+    "demo": "ts-node demo.ts",
+    "demo:complex": "ts-node demo.ts --complex",
     "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "cli": "ts-node cli.ts",
+    "visual-demo": "ts-node --transpile-only visual-demo.ts",
+    "lint": "echo 'No linter configured'",
+    "format": "echo 'No formatter configured'"
   },
+  "keywords": [
+    "ai",
+    "agents",
+    "tool-synthesis",
+    "mcp",
+    "webmcp",
+    "dynamic-tools",
+    "just-in-time"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
   "devDependencies": {
-    "@types/jest": "^30.0.0",
+    "@types/jest": "^29.5.0",
     "@types/node": "^20.0.0",
-    "jest": "^30.2.0",
-    "ts-jest": "^29.4.6",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
     "ts-node": "^10.9.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.3.0"
   }
 }
